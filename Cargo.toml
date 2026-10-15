@@ -1,0 +1,14 @@
+[package]
+name = "hardened"
+version = "0.1.0"
+edition = "2021"
+description = "Course code for Hardened Containers: capability and seccomp audits, runtime detection and RuntimeClass manifests"
+license = "MIT"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "hardened"
+path = "src/main.rs"

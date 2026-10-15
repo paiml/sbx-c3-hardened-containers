@@ -1,0 +1,36 @@
+metadata:
+  version: "1.0.0"
+  author: "paiml"
+  description: "hardened demo contracts: the runtime check recognises gVisor and rejects a host kernel, printing a named proof line"
+  kind: pattern
+  crate: "hardened"
+  references:
+    - "gvisor.dev docs; Docker default seccomp profile; Kubernetes RuntimeClass"
+
+equations:
+  runtime_check_detects_runsc:
+    formula: "detect_runtime(r) = Gvisor iff r contains the substring gvisor"
+    domain: "r ∈ kernel release strings"
+    invariants:
+      - "a host kernel release is never reported as gVisor"
+      - "a gVisor sandbox kernel release is always reported as gVisor"
+
+proof_obligations:
+  - type: invariant
+    property: "The runtime check never reports a host kernel as sandboxed"
+    formal: "detect_runtime(r) = Gvisor => r contains gvisor"
+    applies_to: all
+
+falsification_tests:
+  - id: FALSIFY-HRD-001
+    rule: "runtime check recognises runsc"
+    test: "binary_runs_end_to_end"
+    prediction: "prints contract: hardened-runtime-check-detects-runsc OK"
+    if_fails: "Contract violation — the check mistook a host kernel for gVisor or the reverse"
+
+qa_gate:
+  id: QA-HRD
+  name: "hardened contracts"
+  min_coverage: 1.0
+  max_complexity: 10
+  required_tests: ["binary_runs_end_to_end"]
