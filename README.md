@@ -17,6 +17,33 @@ Tested Rust code for the third course of the Sandboxing specialization: capabili
 - A Linux terminal and Docker
 - Rust 1.80 or newer
 
+## Installation
+
+```sh
+git clone https://github.com/paiml/sbx-c3-hardened-containers
+cd sbx-c3-hardened-containers
+cargo build --release
+```
+
+Requires a Rust toolchain; the scenes also use Docker and gVisor (`runsc`).
+
+## Usage
+
+```sh
+cargo run -q -- caps            # capability audit
+cargo run -q -- runtime         # runtime detection
+cargo run -q -- seccomp         # seccomp default-action check
+bash scripts/coverage.sh        # 100% line coverage gate
+```
+
+## Contributing
+
+Open a pull request against `main`. Every decision lives in a pure function with a test; `scripts/coverage.sh` must stay at 100%.
+
+## License
+
+MIT. See `LICENSE`.
+
 ---
 
 <sub>Generated — do not edit by hand. Edit `course.toml` and re-render.</sub>
