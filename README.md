@@ -10,7 +10,7 @@ Tested Rust code for the third course of the Sandboxing specialization: capabili
 
 | example | what it does |
 |---|---|
-| [`src`](src) | caps, runtime, seccomp, class and slowdown, plus a contract line |
+| [`examples/hardened`](examples/hardened) | caps, runtime, seccomp, class and slowdown, plus a contract line |
 
 ## Prerequisites
 
